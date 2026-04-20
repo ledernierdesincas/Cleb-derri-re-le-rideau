@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<title>Cleb, derrière le rideau</title>
+<p>nombre de cliques sur tente la chance:  <span id="test"></span></p>
+
+<script>
+  const BIN_ID = "69de558936566621a8b1a34d";
+  const API_KEY = "$2a$10$W/MLa6ZhivVvOVJyLtTPg.D/nk6igJqrBjdnDB1fJzUiQ5eWr7416";
+  
+  fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`,{
+    headers: {'X-Master-Key': API_KEY}
+  })
+    .then(r => r.json())
+    .then(data => document.getElementById("test").innerText = data.record.tente_chance);
+</script>
