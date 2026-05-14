@@ -12,3 +12,23 @@
     .then(r => r.json())
     .then(data => document.getElementById("test").innerText = data.record.tente_chance);
 </script>
+
+<ul id="liste"></ul>
+
+<script>
+  const BIN_ID_RECEIVER_TRICHE = "69df91c7856a682189387efe";
+  const API_KEY_RECIEVER_TRICHE = "$2a$10$W/MLa6ZhivVvOVJyLtTPg.D/nk6igJqrBjdnDB1fJzUiQ5eWr7416";
+
+  fetch(`https://api.jsonbin.io/v3/b/${BIN_ID_RECEIVER_TRICHE}`, {
+    headers: {'X-Master-Key': API_KEY_RECIEVER_TRICHE}
+  })
+    .then(r => r.json())
+    .then(data => {
+      const liste = document.getElementById("liste");
+      data.record.codes.forEach(codes => {
+        const li = document.createElement("li");
+        li.innerText = codes;
+        liste.appendChild(li);
+      });
+    })
+</script>
