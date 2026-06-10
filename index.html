@@ -32,4 +32,36 @@
         liste.appendChild(li);
       });
     })
+
+</script>
+<div id="colonne2">
+<p>Commentaires: </p>
+<ul id="liste_comments"></ul>
+</div>
+<style>
+  #colonne2{
+    weight: 50%;
+    position: absolute;
+    left:50%;
+    top: 0
+  }
+</style>
+<script>
+
+
+  const BIN_ID_RECEIVER_C = "6a05e32eadc21f119a9d2714";
+  const API_KEY_RECIEVER_C = "$2a$10$W/MLa6ZhivVvOVJyLtTPg.D/nk6igJqrBjdnDB1fJzUiQ5eWr7416";
+
+  fetch(`https://api.jsonbin.io/v3/b/${BIN_ID_RECEIVER_C}`, {
+    headers: {'X-Master-Key': API_KEY_RECIEVER_C}
+  })
+    .then(r => r.json())
+    .then(data => {
+      const liste_comments = document.getElementById("liste_comments");
+      data.record.comment.forEach(comment => {
+        const li = document.createElement("li");
+        li.innerText = comment;
+        liste_comments.appendChild(li);
+      });
+    })
 </script>
